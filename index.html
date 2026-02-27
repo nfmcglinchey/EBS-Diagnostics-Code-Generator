@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAL Barcode Generator</title>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        background: #ffffff;
+    }
+
+    .wrapper {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+    }
+
+    /* Centered button */
+    .center-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 14px 24px;
+        border: none;
+        border-radius: 8px;
+        background: #000;
+        color: #fff;
+    }
+
+    /* Bottom barcode section */
+    .bottom-area {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .plain-text {
+        font-size: 24px;
+        letter-spacing: 3px;
+        margin-bottom: 25px; /* spacing between text and barcode */
+    }
+
+    svg {
+        width: 95%;
+        max-width: 600px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="center-button">
+        <button onclick="generateBarcode()">Generate Barcode</button>
+    </div>
+
+    <div class="bottom-area">
+        <div class="plain-text" id="textOutput"></div>
+        <svg id="barcode"></svg>
+    </div>
+
+</div>
+
+<script>
+function generateRandomNumber() {
+    return Math.floor(Math.random() * 100000000)
+        .toString()
+        .padStart(8, "0");  // ensures leading zeros
+}
+
+function generateBarcode() {
+    const code = "VAL " + generateRandomNumber();
+
+    JsBarcode("#barcode", code, {
+        format: "CODE128",
+        displayValue: false,
+        width: 3,          // thicker bars = easier scan
+        height: 150,       // taller for better read
+        margin: 25,        // proper quiet zone
+        background: "#ffffff",
+        lineColor: "#000000"
+    });
+
+    document.getElementById("textOutput").textContent = code;
+}
+
+generateBarcode();
+</script>
+
+</body>
+</html>
